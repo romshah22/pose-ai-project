@@ -1,0 +1,17 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# MediaPipe models / temp
+*.task
+*.tmp
+
+# Node / Next
+node_modules/
+.next/
+
+# OS
+.DS_Store
+
+

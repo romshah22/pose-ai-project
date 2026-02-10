@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Posture & Squat Form Coach</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="start-screen">
+      <div class="start-screen-content">
+        <h1 class="start-screen-title">Squat Counter</h1>
+        <p class="start-screen-subtitle">Do as many squats as you want. End whenever you're done!</p>
+        <div class="start-screen-goal">
+          <span class="goal-number">10</span>
+          <span class="goal-label">XP per squat</span>
+        </div>
+        <button id="startScreenButton" class="start-screen-btn">Start Workout</button>
+        <div class="start-screen-tips">
+          <p><strong>Tips:</strong></p>
+          <ul>
+            <li>Make sure your full body is visible</li>
+            <li>Stand a few steps back from the camera</li>
+            <li>Use good lighting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App (hidden initially) -->
+    <div id="mainApp" class="app hidden">
+      <header class="header">
+        <h1>Posture &amp; Squat Form Coach</h1>
+        <p>Squat at your own pace · End when you want</p>
+      </header>
+
+      <main class="main-grid">
+        <section class="card video-card">
+          <div class="card-header">
+            <h2>Live Camera</h2>
+            <div id="stopwatchDisplay" class="stopwatch-display">0:00</div>
+          </div>
+          <div class="video-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <canvas id="canvas" class="hidden"></canvas>
+            <div id="overlayStatus" class="overlay-status"></div>
+          </div>
+        </section>
+
+        <section class="card stats-card">
+          <h2>Session Stats</h2>
+          <div class="progress-section">
+            <div class="progress-bar-wrapper">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div class="progress-text">
+              <span id="counter">0</span> squats
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat">
+              <span class="stat-label">Stage</span>
+              <span id="stage" class="stat-value">-</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Knee Angle</span>
+              <span id="angle" class="stat-value">-°</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Time</span>
+              <span id="stopwatchStat" class="stat-value">0:00</span>
+            </div>
+          </div>
+
+          <button id="endWorkoutButton" class="primary-btn end-workout-btn">End Workout</button>
+
+          <div class="status-row">
+            <span id="connectionStatus" class="status-dot status-dot--idle"></span>
+            <span id="statusText">Idle. Click “Start Workout” to begin.</span>
+          </div>
+        </section>
+
+        <section class="card tips-card">
+          <h2 id="tipsTitle">Tips for Best Results</h2>
+          <ul class="tips-list">
+            <li>Make sure your full body (hips to feet) is visible to the camera.</li>
+            <li>Stand a few steps back so your knees and ankles are not cut off.</li>
+            <li>Use good lighting so MediaPipe can detect your pose landmarks.</li>
+            <li>Perform slow, controlled squats so the system can track each rep.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Backend: FastAPI + MediaPipe Pose · Frontend: Vanilla JS</span>
+      </footer>
+    </div>
+
+    <!-- End Screen (shown when user clicks End Workout) -->
+    <div id="endScreen" class="end-screen hidden">
+      <div class="end-screen-content">
+        <h1 class="end-screen-title">Workout complete!</h1>
+        <p id="endSquatCount" class="end-stat">You did <strong>0</strong> squats</p>
+        <p id="endXp" class="end-stat end-xp">You earned <strong>0</strong> XP</p>
+        <p class="end-screen-note">10 XP per squat</p>
+        <div class="end-screen-buttons">
+          <button id="continueButton" class="primary-btn end-btn">Continue</button>
+          <button id="restartButton" class="primary-btn end-btn end-btn-restart">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
+
